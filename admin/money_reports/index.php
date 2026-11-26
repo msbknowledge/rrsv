@@ -228,8 +228,8 @@ if ($students_result) {
         $fullYearTuition = $monthlyFee * 12;
 
         // Car Cost (Point 2: Variable as per KM)
-        $carRate = floatval($row['car_cost']) > 0 ? floatval($row['car_cost']) : floatval($row['carfee'] ?? 0);
-        $hasCar = (strcasecmp(trim($row['scl_car'] ?? ''), 'yes') === 0 || $carRate > 0);
+        $carRate = floatval($row['carfee'] ?? 0);
+        $hasCar = ($carRate > 0);
         $carMonthly = $hasCar ? $carRate : 0;
         $fullYearCar = $hasCar ? ($carMonthly * 12) : 0;
 
